@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import {
   Group,
@@ -187,16 +188,33 @@ export default function PlaygroundShell({
 
   return (
     <>
+      <header className="flex h-14 items-center justify-between gap-3 border-b border-border-subtle bg-surface px-4 text-sm">
+        <h1 className="font-semibold text-text-primary">
+          Expo Playground{" "}
+          <span className="hidden sm:inline">for learning React Native</span>
+        </h1>
+        <nav
+          aria-label="React Native tutorials"
+          className="flex gap-4 text-accent"
+        >
+          <Link href="/en/concepts" hrefLang="en">
+            Tutorials
+          </Link>
+          <Link href="/es/concepts" hrefLang="es" lang="es">
+            Tutoriales
+          </Link>
+        </nav>
+      </header>
       {/* Responsive fallback for narrow screens */}
-      <div className="min-width-warning h-screen flex-col items-center justify-center bg-surface-raised px-6 text-center">
+      <div className="min-width-warning h-[calc(100dvh-3.5rem)] overflow-y-auto flex-col items-center justify-center bg-surface-raised px-6 text-center">
         <div className="mb-3 text-4xl">📱</div>
         <h2 className="mb-2 text-lg font-semibold text-text-secondary">
-          Wider Screen Needed
+          Learn React Native with Expo
         </h2>
         <p className="max-w-xs text-sm leading-relaxed text-text-tertiary">
-          The Annotated Expo Playground needs at least 900px of width for its
-          three-column layout. Please use a larger screen or resize your browser
-          window.
+          Read a tutorial in English or Spanish above. To edit code and see a
+          live preview side by side, open the playground on a screen wider than
+          900px.
         </p>
       </div>
 
@@ -204,7 +222,7 @@ export default function PlaygroundShell({
       <Group
         orientation="horizontal"
         className="playground-grid"
-        style={{ height: "100vh" }}
+        style={{ height: "calc(100dvh - 3.5rem)" }}
         groupRef={groupRef}
         onLayoutChanged={handleLayoutChanged}
       >

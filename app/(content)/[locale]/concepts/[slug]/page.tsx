@@ -1,3 +1,4 @@
+import tutorials from "@/content/tutorials.json";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -5,7 +6,7 @@ import {
   loadConceptCardCached,
   getAllConceptSlugs,
 } from "@/lib/concept-loader";
-import { CATEGORY_CONFIG } from "@/lib/categories";
+import { CATEGORY_CONFIG, CATEGORY_LABELS } from "@/lib/categories";
 import { SITE_NAME, contentUrl, hreflangAlternates } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 import { SUPPORTED_LOCALES } from "@/lib/types";
@@ -53,10 +54,11 @@ export async function generateMetadata({
   if (!card) return {};
 
   const isEs = locale === "es";
-  const title = `${card.title} — React Native Tutorial`;
-  const description = isEs
-    ? `Aprende sobre ${card.title} en React Native con Expo. Tutorial interactivo con ejemplos de código para principiantes.`
-    : `Learn about ${card.title} in React Native with Expo. Interactive tutorial with code examples for beginners.`;
+  const title = isEs
+    ? `${card.title} en React Native`
+    : `${card.title} in React Native`;
+  const description =
+    tutorials[slug as keyof typeof tutorials][locale as Locale];
 
   return {
     title,
@@ -115,14 +117,15 @@ export default async function ConceptPage({
   const config = CATEGORY_CONFIG[card.category] ?? CATEGORY_CONFIG.basics;
   const text = UI_TEXT[loc] ?? UI_TEXT.en;
 
+  const tutorial = tutorials[slug as keyof typeof tutorials];
+  const related = await Promise.all(
+    tutorial.related.map((id) => loadConceptCardCached(id, loc))
+  );
   const jsonLd: JsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: card.title,
-    description:
-      locale === "es"
-        ? `Aprende sobre ${card.title} en React Native con Expo.`
-        : `Learn about ${card.title} in React Native with Expo. Interactive tutorial with code examples for beginners.`,
+    description: tutorial[loc],
     inLanguage: locale,
     author: {
       "@type": "Organization",
@@ -142,10 +145,10 @@ export default async function ConceptPage({
           aria-label="Breadcrumb"
           className="mb-6 text-sm text-text-tertiary"
         >
-          <ol className="flex items-center gap-1.5">
+          <ol className="flex flex-wrap items-center gap-1.5">
             <li>
               <Link href="/" className="hover:text-text-secondary">
-                Home
+                {loc === "es" ? "Inicio" : "Home"}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -166,17 +169,45 @@ export default async function ConceptPage({
                   backgroundColor: `color-mix(in srgb, var(${config.cssVar}) 10%, transparent)`,
                 }}
               >
-                {config.label}
+                {CATEGORY_LABELS[loc][card.category]}
               </span>
             </li>
             <li aria-hidden="true">/</li>
             <li className="font-medium text-text-primary">{card.title}</li>
           </ol>
+          <Link
+            className="mt-2 inline-block text-accent hover:underline"
+            href={`/${locale === "es" ? "en" : "es"}/concepts/${slug}`}
+            hrefLang={locale === "es" ? "en" : "es"}
+          >
+            {locale === "es" ? "Read in English" : "Leer en español"}
+          </Link>
         </nav>
 
         {/* Main content */}
         <article>
           <div className="concept-prose">{card.content}</div>
+
+          <section className="mt-8">
+            <h2 className="font-semibold">
+              {loc === "es" ? "Tutoriales relacionados" : "Related tutorials"}
+            </h2>
+            <ul className="mt-2 flex flex-wrap gap-4">
+              {related.map(
+                (item) =>
+                  item && (
+                    <li key={item.slug}>
+                      <Link
+                        className="text-accent hover:underline"
+                        href={`/${loc}/concepts/${item.slug}`}
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  )
+              )}
+            </ul>
+          </section>
 
           {/* CTA to playground */}
           <div className="mt-8 rounded-lg border border-border bg-surface-raised p-6 text-center">

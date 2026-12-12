@@ -1,0 +1,92 @@
+{
+  "component-function": {
+    "en": "Build a React Native function component, pass it props and combine smaller components into a screen.",
+    "es": "Crea un componente de React Native con una función, pásale props y combina varios componentes en una pantalla.",
+    "related": ["props", "jsx"]
+  },
+  "export-default": {
+    "en": "See how Expo finds the main component in a file and how a default export changes the way you import it.",
+    "es": "Descubre cómo Expo identifica el componente principal de un archivo y cómo importarlo cuando usas export default.",
+    "related": ["import", "component-function"]
+  },
+  "flexbox": {
+    "en": "Arrange views in rows or columns and see how justifyContent and alignItems work along different axes in React Native.",
+    "es": "Organiza vistas en filas o columnas y aprende en qué eje actúan justifyContent y alignItems en React Native.",
+    "related": ["view", "stylesheet"]
+  },
+  "image": {
+    "en": "Display local and remote images in Expo, set their dimensions and compare how cover and contain fit a photo into its frame.",
+    "es": "Muestra imágenes locales y remotas en Expo, define sus dimensiones y compara cómo cover y contain ajustan una foto al espacio disponible.",
+    "related": ["props", "inline-styles"]
+  },
+  "import": {
+    "en": "Read the imports at the top of an Expo file and learn when to use braces to bring in a component or hook.",
+    "es": "Lee las primeras líneas de un archivo de Expo y aprende cuándo usar llaves para importar un componente o un hook.",
+    "related": ["export-default", "programming-basics"]
+  },
+  "inline-styles": {
+    "en": "Find out why React Native styles use double braces in JSX and when an inline value is useful for a dynamic color or size.",
+    "es": "Entiende por qué los estilos en JSX llevan dos pares de llaves y cuándo conviene definir un color o tamaño dinámico en línea.",
+    "related": ["stylesheet", "flexbox"]
+  },
+  "jsx": {
+    "en": "Write React Native layouts in JSX, insert JavaScript expressions with braces and avoid common mistakes with nested tags.",
+    "es": "Arma una pantalla en JSX, inserta expresiones de JavaScript entre llaves y evita errores al anidar etiquetas en React Native.",
+    "related": ["component-function", "view"]
+  },
+  "onChangeText": {
+    "en": "Connect TextInput to state in React Native and transform what someone types before displaying the new value.",
+    "es": "Conecta TextInput al estado de React Native y transforma lo que escribe el usuario antes de mostrar el nuevo valor.",
+    "related": ["useState", "text"]
+  },
+  "onPress": {
+    "en": "Make a button respond to a tap and learn why passing a function to onPress differs from calling it during render.",
+    "es": "Haz que un botón responda al tocarlo y aprende a pasar una función a onPress sin ejecutarla al renderizar el componente.",
+    "related": ["touchable", "useState"]
+  },
+  "programming-basics": {
+    "en": "Read an Expo code example by learning how JavaScript variables store values, how types differ and how functions reuse instructions.",
+    "es": "Aprende a leer ejemplos de Expo con variables, tipos de datos y funciones de JavaScript que puedes reutilizar.",
+    "related": ["component-function", "import"]
+  },
+  "props": {
+    "en": "Customize a React Native component with props, read them inside a function and reuse the same component with different values.",
+    "es": "Personaliza un componente de React Native con props, lee sus valores dentro de la función y reutilízalo con datos distintos.",
+    "related": ["component-function", "useState"]
+  },
+  "scrollview": {
+    "en": "Make content scroll vertically or horizontally in Expo and learn when a ScrollView is a good fit for a short list.",
+    "es": "Agrega desplazamiento vertical u horizontal en Expo y descubre cuándo conviene usar ScrollView para una lista corta.",
+    "related": ["view", "flexbox"]
+  },
+  "stylesheet": {
+    "en": "Create named styles with StyleSheet.create, reuse them across React Native components and combine rules in an array.",
+    "es": "Define estilos con StyleSheet.create, reutilízalos en varios componentes de React Native y combina reglas en un arreglo.",
+    "related": ["inline-styles", "flexbox"]
+  },
+  "text": {
+    "en": "Render words and numbers with React Native Text, nest styles inside a sentence and control how many lines appear.",
+    "es": "Muestra texto y números en React Native, combina estilos en una misma frase y limita la cantidad de líneas visibles.",
+    "related": ["view", "props"]
+  },
+  "touchable": {
+    "en": "Compare Pressable and TouchableOpacity, handle touch events and build a custom button that responds to a press.",
+    "es": "Compara Pressable y TouchableOpacity, maneja eventos táctiles y crea un botón que responda al presionarlo.",
+    "related": ["onPress", "inline-styles"]
+  },
+  "useEffect": {
+    "en": "Learn when a React effect runs, how its dependencies change that timing and how to clean up when the component unmounts.",
+    "es": "Aprende cuándo se ejecuta un efecto en React, cómo influyen sus dependencias y cómo liberar recursos al desmontar el componente.",
+    "related": ["useState", "component-function"]
+  },
+  "useState": {
+    "en": "Store a value with useState and update the React Native screen when someone taps a button or types into an input.",
+    "es": "Guarda un valor con useState y actualiza la pantalla de React Native cuando alguien toca un botón o escribe en un campo.",
+    "related": ["onPress", "onChangeText"]
+  },
+  "view": {
+    "en": "Group React Native elements with View, nest containers and compare their layout behavior with a div on the web.",
+    "es": "Agrupa elementos de React Native con View, anida contenedores y compara su comportamiento con el de un div en la web.",
+    "related": ["flexbox", "text"]
+  }
+}

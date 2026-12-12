@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -33,6 +35,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify tutorial SEO
+        run: node scripts/check-seo.mjs
 
       - name: Upload build output
         if: github.ref == 'refs/heads/main'

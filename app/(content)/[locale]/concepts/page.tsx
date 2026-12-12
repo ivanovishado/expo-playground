@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { loadCardsForLocale } from "@/lib/concept-loader";
-import { CATEGORY_CONFIG } from "@/lib/categories";
+import { CATEGORY_CONFIG, CATEGORY_LABELS } from "@/lib/categories";
 import type { ConceptCategory, Locale } from "@/lib/types";
 import { SUPPORTED_LOCALES } from "@/lib/types";
 import { SITE_NAME, contentUrl, hreflangAlternates } from "@/lib/seo";
@@ -19,21 +19,6 @@ const UI_TEXT: Record<Locale, { heading: string; intro: string }> = {
     heading: "Conceptos de React Native",
     intro:
       "Explora {count} conceptos con tutoriales interactivos. Haz clic en cualquier concepto para aprender más, o",
-  },
-};
-
-const CATEGORY_LABELS: Record<Locale, Record<ConceptCategory, string>> = {
-  en: {
-    basics: "Basics",
-    hooks: "Hooks",
-    styling: "Styling",
-    events: "Events",
-  },
-  es: {
-    basics: "Fundamentos",
-    hooks: "Hooks",
-    styling: "Estilos",
-    events: "Eventos",
   },
 };
 
@@ -57,9 +42,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEs = locale === "es";
 
-  const title = isEs
-    ? `Conceptos de React Native — ${SITE_NAME}`
-    : `React Native Concepts — ${SITE_NAME}`;
+  const title = isEs ? "Conceptos de React Native" : "React Native Concepts";
   const description = isEs
     ? "Explora 18 conceptos de React Native y Expo con tutoriales interactivos. Aprende hooks, componentes, estilos y eventos con ejemplos de código."
     : "Browse 18 React Native and Expo concepts with interactive tutorials. Learn hooks, components, styling, and events with code examples.";
@@ -116,7 +99,7 @@ export default async function ConceptsIndexPage({
         <ol className="flex items-center gap-1.5">
           <li>
             <Link href="/" className="hover:text-text-secondary">
-              Home
+              {locale === "es" ? "Inicio" : "Home"}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
@@ -124,6 +107,13 @@ export default async function ConceptsIndexPage({
             {locale === "es" ? "Conceptos" : "Concepts"}
           </li>
         </ol>
+        <Link
+          className="mt-2 inline-block text-accent hover:underline"
+          href={`/${locale === "es" ? "en" : "es"}/concepts`}
+          hrefLang={locale === "es" ? "en" : "es"}
+        >
+          {locale === "es" ? "Read in English" : "Leer en español"}
+        </Link>
       </nav>
 
       <h1 className="mb-2 text-2xl font-bold text-text-primary">

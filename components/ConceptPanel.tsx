@@ -132,7 +132,7 @@ export default function ConceptPanel({
       {/* Full tutorial link */}
       <div className="border-t border-border-subtle px-4 py-2">
         <Link
-          href={`/${locale}/concepts/${card.id}`}
+          href={`/${locale}/concepts/${card.slug}`}
           className="block rounded-md bg-surface-raised px-3 py-2 text-center text-xs font-medium text-accent transition-colors hover:bg-surface-sunken"
         >
           {t.readFullTutorial}

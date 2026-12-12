@@ -55,6 +55,7 @@ export async function loadConceptCard(
 
     return {
       id: frontmatter.id,
+      slug: id,
       title: frontmatter.title,
       category: frontmatter.category,
       order: frontmatter.order,

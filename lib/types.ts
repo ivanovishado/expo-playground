@@ -44,6 +44,8 @@ export interface DetectedConcept {
 export interface ConceptCard {
   /** Must match a DetectedConcept's conceptId */
   id: string;
+  /** Tutorial URL segment from the MDX filename. */
+  slug: string;
   /** Display title */
   title: string;
   /** Category for color-coding */

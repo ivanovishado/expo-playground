@@ -151,7 +151,7 @@ export default async function ConceptsIndexPage({
               {catCards.map((card) => (
                 <Link
                   key={card.id}
-                  href={`/${locale}/concepts/${card.id}`}
+                  href={`/${locale}/concepts/${card.slug}`}
                   className="group rounded-lg border border-border p-4 transition-colors hover:bg-surface-raised"
                 >
                   <h3 className="font-medium text-text-primary group-hover:text-accent">
